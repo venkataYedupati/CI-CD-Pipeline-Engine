@@ -1,0 +1,32 @@
+name: build-and-test
+triggers:
+  - push
+env:
+  GO_VERSION: "1.22"
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        image: alpine:3.20
+        run: |
+          echo "checkout workspace"
+          mkdir -p src
+          echo "package main" > src/main.go
+      - name: Build
+        image: golang:1.22
+        run: |
+          go version
+          echo "go build ./..."
+        depends_on: [checkout]
+      - name: Test
+        image: golang:1.22
+        run: |
+          echo "go test ./..."
+        depends_on: [build]
+  lint:
+    steps:
+      - name: Lint
+        image: alpine:3.20
+        run: echo "golangci-lint run"
+        depends_on: []

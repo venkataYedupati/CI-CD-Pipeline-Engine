@@ -1,0 +1,7 @@
+.git
+.gocache
+.gomodcache
+frontend/node_modules
+frontend/dist
+tmp
+**/*.log
